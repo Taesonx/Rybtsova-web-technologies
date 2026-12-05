@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы — Food Construct</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lunch.css">
+    <link rel="stylesheet" href="allorders.css">
+</head>
+<body>
+    <header>
+        <h1>Food Construct</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="feedback.html">Обратная связь</a>
+            <a href="login.html">Войти</a>
+            <a href="lunch.html">Собрать ланч</a>
+            <a href="order.html">Оформить заказ</a>
+            <a href="allorders.html">Заказы</a>
+            <a href="#footer">Контакты</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>История заказов</h2>
+            <div id="orders-loading">Загрузка заказов...</div>
+            <div id="orders-empty" style="display:none;">У вас пока нет заказов.</div>
+            <div id="orders-error" style="display:none;"></div>
+
+            <table id="orders-table" class="orders-table" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата оформления</th>
+                        <th>Состав заказа</th>
+                        <th>Стоимость</th>
+                        <th>Время доставки</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+            </table>
+        </section>
+    </main>
+    <footer id="footer">
+        <p>Телефон: +7 (123) 456-78-90</p>
+        <p>Email: <a href="mailto:food@construct.ru">food@construct.ru</a></p>
+        <p>Адрес: Москва, ул. Тверская, 15</p>
+    </footer>
+    <div id="modal-view" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-close="modal-view">&times;</button>
+            <h3>Просмотр заказа</h3>
+            <div id="view-body"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" data-close="modal-view">Ок</button>
+            </div>
+        </div>
+    </div>
+    <div id="modal-edit" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button type="button" class="modal-close" data-close="modal-edit">&times;</button>
+            <h3>Редактирование заказа</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <div class="block">
+                    <label class="label">Дата оформления</label>
+                    <p id="edit-created" class="readonly-field"></p>
+                </div>
+                <h4>Доставка</h4>
+                <div class="block">
+                    <label class="label" for="edit-full_name">Имя получателя</label>
+                    <input type="text" id="edit-full_name" required>
+                </div>
+                <div class="block">
+                    <label class="label" for="edit-delivery_address">Адрес доставки</label>
+                    <input type="text" id="edit-delivery_address" required>
+                </div>
+                <div class="block">
+                    <p class="label">Тип доставки</p>
+                    <label class="radio-item">
+                        <input type="radio" name="delivery_type" value="now"> Как можно скорее
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="delivery_type" value="by_time"> Ко времени
+                    </label>
+                </div>
+                <div class="block">
+                    <label class="label" for="edit-delivery_time">Время доставки</label>
+                    <input type="time" id="edit-delivery_time">
+                </div>
+                <div class="block">
+                    <label class="label" for="edit-phone">Телефон</label>
+                    <input type="tel" id="edit-phone" required>
+                </div>
+                <div class="block">
+                    <label class="label" for="edit-email">Email</label>
+                    <input type="email" id="edit-email" required>
+                </div>
+                <div class="block">
+                    <label class="label" for="edit-comment">Комментарий</label>
+                    <textarea id="edit-comment" rows="3"></textarea>
+                </div>
+                <h4>Состав заказа</h4>
+                <div id="edit-dishes" class="readonly-field"></div>
+                <p id="edit-total"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" data-close="modal-edit">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="modal-delete" class="modal" style="display:none;">
+        <div class="modal-content modal-sm">
+            <button type="button" class="modal-close" data-close="modal-delete">&times;</button>
+            <h3>Удаление заказа</h3>
+            <p>Вы уверены, что хотите удалить заказ?</p>
+            <input type="hidden" id="delete-id">
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" data-close="modal-delete">Отмена</button>
+                <button type="button" id="delete-confirm" class="btn-danger">Да</button>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast" style="display:none;"></div>
+    <script src="api.js"></script>
+    <script src="allorders.js"></script>
+</body>
+</html>

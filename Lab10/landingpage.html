@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Construct — бизнес-ланчи с доставкой</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f5f5f5;
+            color: #000;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .site-header {
+            background-color: #fff;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(135, 16, 16, 0.05);
+        }
+        .site-header .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50 !important;
+        }
+        .site-header .nav-link {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #555 !important;
+        }
+        .site-header .nav-link:hover,
+        .site-header .nav-link.active { color: #e74c3c !important; }
+
+        .block {
+            background: #fff;
+            padding: 30px 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .block h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.65), rgba(44, 62, 80, 0.65)),
+                        url('fon.jpg') center/cover no-repeat;
+            min-height: 70vh;
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            padding: 40px;
+        }
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .hero .lead {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #f0f0f0;
+            margin-bottom: 24px;
+        }
+        .btn-site {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-site:hover { background: #c0392b; color: #fff; }
+        .btn-site-dark { background: #2c3e50; }
+        .btn-site-dark:hover { background: #1a252f; color: #fff; }
+
+        .feature-card { text-align: center; padding: 10px 8px; }
+        .feature-icon { font-size: 2.4rem; margin-bottom: 10px; }
+        .feature-card h5 { font-weight: 700; color: #2c3e50; margin-bottom: 8px; }
+        .feature-card p { color: #555; font-size: 15px; line-height: 1.5; margin: 0; }
+
+        .cta-block { background: #2c3e50; color: #fff; text-align: center; }
+        .cta-block h2 { color: #fff; }
+        .cta-block p { color: #ddd; }
+        .form-control {
+            font-family: 'Playfair Display', serif;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+        }
+        .form-label { font-weight: 600; color: #2c3e50; }
+
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+        }
+        .site-footer p { color: #fff; margin: 5px 0; font-size: 15px; }
+        .site-footer a { color: #ffccbc; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .site-header { padding: 16px 20px; }
+            .block { padding: 24px 20px; }
+            .hero { padding: 28px 20px; min-height: 55vh; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg p-0">
+            <div class="container-fluid p-0">
+                <a class="navbar-brand" href="index.html">Food Construct</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                        <li class="nav-item"><a class="nav-link" href="lunch.html">Собрать ланч</a></li>
+                        <li class="nav-item"><a class="nav-link" href="order.html">Оформить заказ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="allorders.html">Заказы</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <section class="hero">
+        <div class="container-fluid p-0">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>Бизнес-ланчи с доставкой</h1>
+                    <p class="lead">
+                        Food Construct — собирайте свой идеальный обед из супов, горячего,
+                        салатов и напитков. Быстро, вкусно и с доставкой к вам в офис.
+                    </p>
+                    <a href="lunch.html" class="btn-site">Собрать ланч</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2 class="text-center">Почему выбирают нас</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🍱</div>
+                    <h5>Свой комбо</h5>
+                    <p>Собирайте обед сами: суп, основное, салат, напиток и десерт — как удобно вам.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h5>Быстрая доставка</h5>
+                    <p>Привезём к указанному времени или как можно скорее — с 7:00 до 23:00.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🥗</div>
+                    <h5>Свежие продукты</h5>
+                    <p>Мясные, рыбные и вегетарианские блюда из свежих ингредиентов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block cta-block">
+        <h2>Готовы заказать обед?</h2>
+        <p class="mb-4">Соберите ланч за пару минут и оформите доставку.</p>
+        <a href="lunch.html" class="btn-site">Собрать ланч</a>
+    </section>
+
+    <section class="block" id="contacts">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <h2>Контакты</h2>
+                <p><strong>Телефон:</strong> +7 (123) 456-78-90</p>
+                <p><strong>Email:</strong> food@construct.ru</p>
+                <p><strong>Адрес:</strong> Москва, ул. Тверская, 15</p>
+                <p class="mb-0"><strong>Время работы:</strong> ежедневно с 7:00 до 23:00</p>
+            </div>
+            <div class="col-lg-7">
+                <h2>Обратная связь</h2>
+                <form id="feedback-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="fb-name">Имя</label>
+                            <input type="text" class="form-control" id="fb-name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="fb-email">Email</label>
+                            <input type="email" class="form-control" id="fb-email" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="fb-message">Сообщение</label>
+                            <textarea class="form-control" id="fb-message" rows="4" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn-site btn-site-dark">Отправить</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="footer">
+        <p>Телефон: +7 (123) 456-78-90</p>
+        <p>Email: <a href="mailto:food@construct.ru">food@construct.ru</a></p>
+        <p>Адрес: Москва, ул. Тверская, 15</p>
+        <p class="mt-2 mb-0">
+            <a href="lunch.html">Собрать ланч</a> ·
+            <a href="allorders.html">Заказы</a> ·
+            <a href="#contacts">Контакты</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('feedback-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Спасибо! Мы получили ваше сообщение.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
